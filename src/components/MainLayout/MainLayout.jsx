@@ -1,0 +1,23 @@
+import cls from "./MainLayout.module.css";
+import { Outlet } from "react-router-dom";
+import { Header } from "../Header";
+
+export function MainLayout() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <div className={cls.mainLayout}>
+      <Header />
+
+      <div className={cls.mainWrapper}>
+        <main className={cls.main}>
+          <Outlet />
+        </main>
+
+        <footer className={cls.footer}>
+          React Question Card Application | {currentYear} <br /> by Slonopotam888
+        </footer>
+      </div>
+    </div>
+  );
+}
