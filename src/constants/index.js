@@ -1,1 +1,1 @@
-export const API_URL = "http://localhost:8801/react";
+export const API_URL = "http://localhost:8801";

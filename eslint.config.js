@@ -22,11 +22,12 @@ export default defineConfig([
     rules: {
       "no-unused-vars": "off",
       "unused-imports/no-unused-imports": "error",
+      "react-hooks/set-state-in-effect": "off",
       "prettier/prettier": [
         "error",
         {
           singleQuote: false,
-          printWidth: 130,
+          printWidth: 120,
           tabWidth: 2,
         },
       ],
