@@ -1,1 +1,3 @@
-export { AddQuestion } from "./AddQuestion";
+import { lazy } from "react";
+
+export default lazy(() => import("./AddQuestion"));

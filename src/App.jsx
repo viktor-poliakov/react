@@ -4,7 +4,7 @@ import { MainLayout } from "./components/MainLayout";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { QuestionPage } from "./pages/QuestionPage";
-import { AddQuestion } from "./pages/AddQuestion";
+import AddQuestion from "./pages/AddQuestion";
 
 function App() {
   return (

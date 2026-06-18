@@ -31,6 +31,10 @@
         font-size: 18px;
     }
 
+    textarea {
+        resize: vertical;
+    }
+
     select, textarea {
         padding: 5px;
         color: var(--text-color);
