@@ -6,11 +6,13 @@ import { useEffect, useId, useState } from "react";
 import { useFetch } from "../../hooks/useFetch";
 import { API_URL } from "../../constants";
 import { Loader, SmallLoader } from "../../components/Loader";
+import { useAuth } from "../../hooks/useAuth";
 
 export function QuestionPage() {
   const navigate = useNavigate();
   const params = useParams();
   const checkboxId = useId();
+  const { isAuth } = useAuth();
 
   const [card, setCard] = useState(null);
   const [isChecked, setIsChecked] = useState(true);
@@ -114,9 +116,11 @@ export function QuestionPage() {
             {isLoadingUpdateCard && <SmallLoader />}
           </label>
 
-          <Button isDisabled={isLoadingUpdateCard} onClick={() => navigate(`/edit-question/${card.id}`)}>
-            Edit
-          </Button>
+          {isAuth && (
+            <Button isDisabled={isLoadingUpdateCard} onClick={() => navigate(`/edit-question/${card.id}`)}>
+              Edit
+            </Button>
+          )}
 
           <Button isDisabled={isLoadingUpdateCard} onClick={() => navigate("/")}>
             Back

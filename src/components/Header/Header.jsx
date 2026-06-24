@@ -2,9 +2,18 @@ import { Button } from "../Button";
 import cls from "./Header.module.css";
 import ReactLogo from "../../assets/react.svg";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
+import { AUTH_STORAGE } from "../../constants";
 
-export function Header(props) {
+export function Header() {
   const navigate = useNavigate();
+  const { isAuth, setIsAuth } = useAuth();
+
+  const loginHandler = () => {
+    localStorage.setItem(AUTH_STORAGE, !isAuth);
+    setIsAuth(!isAuth);
+  };
+
   return (
     <header className={cls.header}>
       <p onClick={() => navigate("/")}>
@@ -13,10 +22,15 @@ export function Header(props) {
       </p>
 
       <div className={cls.headerButtons}>
-        <Button isActive onClick={() => navigate("/add-question")}>
-          Add
+        {isAuth && (
+          <Button isActive onClick={() => navigate("/add-question")}>
+            Add
+          </Button>
+        )}
+
+        <Button onClick={loginHandler} isActive={!isAuth}>
+          {!isAuth ? "Login" : "Logout"}
         </Button>
-        <Button>Login</Button>
       </div>
     </header>
   );

@@ -559,11 +559,14 @@
     {
       "id": "e5c9",
       "question": "Ты крут в React?",
-      "answer": "🍏 канэшна 🍏",
+      "answer": "🍏 канэшна да чел, да сученька 🍏",
       "description": "Потому что React мне очень нравится и я уже много с ним практикуюсь",
-      "resources": [],
+      "resources": [
+        "https:ya.ru"
+      ],
       "level": 1,
-      "completed": false
+      "completed": false,
+      "editDate": "22.06.2026, 22:06"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
