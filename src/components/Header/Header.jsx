@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router-dom";
+
+import ReactLogo from "../../assets/react.svg";
+import { AUTH_STORAGE } from "../../constants";
+import { ThemeToggler } from "../../features/ThemeToggler/ThemeToggler";
+import { useAuth } from "../../hooks/useAuth";
 import { Button } from "../Button";
 import cls from "./Header.module.css";
-import ReactLogo from "../../assets/react.svg";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../hooks/useAuth";
-import { AUTH_STORAGE } from "../../constants";
 
 export function Header() {
   const navigate = useNavigate();
@@ -22,6 +24,8 @@ export function Header() {
       </p>
 
       <div className={cls.headerButtons}>
+        <ThemeToggler />
+
         {isAuth && (
           <Button isActive onClick={() => navigate("/add-question")}>
             Add

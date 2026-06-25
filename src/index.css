@@ -32,8 +32,15 @@ body {
     color: var(--text-color);
 }
 
-a {
-    color: inherit;
+.darkLayout {
+    --main-bg-color: #23272f;
+    --text-color: #fff;
+
+    --btn-bg-color: #16444f;
+    --btn-text-color: #57c4dc;
+
+    --card-bg-color: #343a46;
+    --green-color: #219679;
 }
 
 
@@ -50,7 +57,7 @@ a {
     }
 }
 
-@media (prefers-color-scheme: light) { /*dark*/
+@media (prefers-color-scheme: dark) {
     :root {
         --main-bg-color: #23272f;
         --text-color: #fff;

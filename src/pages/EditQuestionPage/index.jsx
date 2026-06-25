@@ -1,1 +1,3 @@
-export { EditQuestionPage } from "./EditQuestionPage";
+import { lazy } from "react";
+
+export default lazy(() => import("./EditQuestionPage"));

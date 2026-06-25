@@ -1,12 +1,13 @@
-import cls from "./AddQuestion.module.css";
 import { useActionState } from "react";
 import { toast } from "react-toastify";
-import { delayFn } from "../../helpers/delayFn";
-import { API_URL } from "../../constants";
+
 import { Loader } from "../../components/Loader";
 import { QuestionForm } from "../../components/QuestionForm";
+import { API_URL } from "../../constants";
+import { delayFn } from "../../helpers/delayFn";
+import cls from "./AddQuestion.module.css";
 
-function AddQuestion() {
+export default function AddQuestion() {
   const [formState, formAction, isPending] = useActionState(
     async (_previousState, formData) => {
       try {
@@ -63,5 +64,3 @@ function AddQuestion() {
     </>
   );
 }
-
-export default AddQuestion;

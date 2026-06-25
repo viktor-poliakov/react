@@ -1,17 +1,18 @@
 // import cls from "./EditQuestionPage.module.css";
 
-import { useNavigate, useParams } from "react-router-dom";
-import { useFetch } from "../../hooks/useFetch";
-import { API_URL } from "../../constants";
 import { startTransition, useActionState, useEffect, useMemo, useState } from "react";
-import { Loader } from "../../components/Loader";
-import cls from "./EditQuestionPage.module.css";
-import { QuestionForm } from "../../components/QuestionForm";
-import { delayFn } from "../../helpers/delayFn";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import { dateFormat } from "../../helpers/dateFormat";
 
-export function EditQuestionPage() {
+import { Loader } from "../../components/Loader";
+import { QuestionForm } from "../../components/QuestionForm";
+import { API_URL } from "../../constants";
+import { dateFormat } from "../../helpers/dateFormat";
+import { delayFn } from "../../helpers/delayFn";
+import { useFetch } from "../../hooks/useFetch";
+import cls from "./EditQuestionPage.module.css";
+
+export default function EditQuestionPage() {
   const navigate = useNavigate();
   const [question, setQuestion] = useState(null);
   const { id } = useParams();
