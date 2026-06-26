@@ -1,1 +1,0 @@
-export { Bage } from "./Bage";
